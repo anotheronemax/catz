@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1aq514lhiv5s"]
+
+[ext_resource type="Script" uid="uid://dwxrlalukb3u0" path="res://scripts/map.gd" id="1_g6hjj"]
+[ext_resource type="PackedScene" uid="uid://cuo44yf626aq6" path="res://scenes/characters/player/cat.tscn" id="2_7s7eu"]
+[ext_resource type="PackedScene" uid="uid://b04rotc8dyw47" path="res://scenes/environment/coliseum.tscn" id="4_g6hjj"]
+[ext_resource type="PackedScene" uid="uid://drt83dk763tpo" path="res://scenes/environment/pit_1.tscn" id="5_7s7eu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bl13t"]
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_bl13t")
+
+[sub_resource type="Environment" id="Environment_74lek"]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+ambient_light_source = 3
+tonemap_mode = 3
+ssao_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_blend_mode = 2
+glow_hdr_scale = 1.43
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iyx0m"]
+
+[node name="Test" type="Node3D" unique_id=227106541]
+script = ExtResource("1_g6hjj")
+
+[node name="Player" parent="." unique_id=1444494840 instance=ExtResource("2_7s7eu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.880829)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2036347944]
+environment = SubResource("Environment_74lek")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1868529100]
+transform = Transform3D(0.5209362, 0.82018954, -0.23646273, 0.0014406741, 0.27617437, 0.9611064, 0.8535944, -0.5010158, 0.14268756, 0, 11.852077, 0)
+shadow_enabled = true
+
+[node name="FloorClick" type="StaticBody3D" parent="." unique_id=74482166]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorClick" unique_id=1459637076]
+shape = SubResource("WorldBoundaryShape3D_iyx0m")
+
+[node name="coliseum" parent="." unique_id=1232449551 instance=ExtResource("4_g6hjj")]
+
+[node name="pit1" parent="." unique_id=1237280812 instance=ExtResource("5_7s7eu")]
+
+[node name="Entrances" type="Node3D" parent="." unique_id=437441279]
+
+[node name="Marker3D" type="Marker3D" parent="Entrances" unique_id=1992176032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D" unique_id=172685598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances" unique_id=1040065693]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -25)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D2" unique_id=881278461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D3" type="Marker3D" parent="Entrances" unique_id=1197205815]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -17.67767, 0, 17.67767)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D3" unique_id=1168182502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D4" type="Marker3D" parent="Entrances" unique_id=1275070027]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 17.67767, 0, -17.67767)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D4" unique_id=628452858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D5" type="Marker3D" parent="Entrances" unique_id=1725467216]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -25, 0, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D5" unique_id=2120300012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D6" type="Marker3D" parent="Entrances" unique_id=1205969312]
+transform = Transform3D(-5.9604645e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -5.9604645e-08, 25, 0, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D6" unique_id=1235762196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D7" type="Marker3D" parent="Entrances" unique_id=456316348]
+transform = Transform3D(-0.70710665, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.70710665, -17.67767, 0, -17.67767)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D7" unique_id=67178947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Marker3D8" type="Marker3D" parent="Entrances" unique_id=1231599989]
+transform = Transform3D(0.7071066, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071066, 17.67767, 0, 17.67767)
+
+[node name="Marker3D2" type="Marker3D" parent="Entrances/Marker3D8" unique_id=1115359281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)

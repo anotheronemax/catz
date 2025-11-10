@@ -1,0 +1,145 @@
+[gd_scene load_steps=14 format=3 uid="uid://qmnicxuk1e37"]
+
+[ext_resource type="PackedScene" uid="uid://ddhgemku45av2" path="res://raw/monstres/green_and_big.glb" id="1_2xwgq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xxh63"]
+radius = 0.75
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2xwgq"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rjc11"]
+animation = &"Hit"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_kbhmb"]
+xfade_time = 0.2
+input_0/name = "Usual"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Dead"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0wkfl"]
+animation = &"Hit"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_lxvms"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hun7j"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lqmu0"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_iaeqw"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_hun7j")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_lqmu0")
+blend_point_1/pos = 0.8
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_avf03"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xxh63"]
+graph_offset = Vector2(-657.0971, 68.75743)
+nodes/output/position = Vector2(760, 140)
+nodes/IdleRun/node = SubResource("AnimationNodeBlendSpace1D_iaeqw")
+nodes/IdleRun/position = Vector2(-880, 180)
+nodes/Shoot/node = SubResource("AnimationNodeOneShot_avf03")
+nodes/Shoot/position = Vector2(-480, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_2xwgq")
+nodes/Animation/position = Vector2(-860, 360)
+nodes/DeadAlive/node = SubResource("AnimationNodeTransition_kbhmb")
+nodes/DeadAlive/position = Vector2(400, 100)
+nodes/Hit/node = SubResource("AnimationNodeAnimation_0wkfl")
+nodes/Hit/position = Vector2(-320, 320)
+nodes/Hitted/node = SubResource("AnimationNodeOneShot_lxvms")
+nodes/Hitted/position = Vector2(-140, 140)
+nodes/Dead/node = SubResource("AnimationNodeAnimation_rjc11")
+nodes/Dead/position = Vector2(100, 300)
+node_connections = [&"output", 0, &"DeadAlive", &"Shoot", 0, &"IdleRun", &"Shoot", 1, &"Animation", &"DeadAlive", 0, &"Hitted", &"DeadAlive", 1, &"Dead", &"Hitted", 0, &"Shoot", &"Hitted", 1, &"Hit"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_xxh63"]
+
+[node name="green_and_big" unique_id=1704992256 node_paths=PackedStringArray("anim_tree", "damage_areas") instance=ExtResource("1_2xwgq")]
+anim_tree = NodePath("AnimationTree")
+damage_areas = [NodePath("Monster1/Skeleton3D/claw1/Area3D"), NodePath("Monster1/Skeleton3D/claw2/Area3D")]
+melee_radius = 0.3
+
+[node name="Skeleton3D" parent="Monster1" parent_id_path=PackedInt32Array(636258943) index="0" unique_id=1297219223]
+bones/1/rotation = Quaternion(0.84480166, -3.1893228e-07, -5.0354095e-07, 0.53507966)
+bones/2/rotation = Quaternion(0.07695539, 2.3771153e-07, -7.3390375e-08, 0.99703455)
+bones/3/rotation = Quaternion(0.17817153, -0.042060867, -0.21571624, 0.95914143)
+bones/4/rotation = Quaternion(-0.012104004, 0.06727473, 0.166053, 0.98374486)
+bones/5/rotation = Quaternion(-0.07486314, -1.4805879e-07, 0.018440586, 0.9970233)
+bones/7/rotation = Quaternion(-0.01210392, -0.06727488, -0.16605294, 0.983745)
+bones/8/rotation = Quaternion(-0.07486328, 4.649775e-08, -0.018440604, 0.9970233)
+bones/9/rotation = Quaternion(0.43603954, 0.5486358, 0.708964, -0.07898404)
+bones/10/rotation = Quaternion(-0.17230567, -0.10514195, 0.21705748, 0.95506126)
+bones/11/rotation = Quaternion(-0.28353903, -0.060986117, 0.14697666, 0.945666)
+bones/13/rotation = Quaternion(-0.70896345, -0.07898399, -0.43603945, 0.54863656)
+bones/14/rotation = Quaternion(-0.17230602, 0.10514149, -0.21705791, 0.9550611)
+bones/15/rotation = Quaternion(-0.2835397, 0.060987115, -0.14697756, 0.9456656)
+bones/17/rotation = Quaternion(-0.43603936, 0.5486361, 0.70896375, 0.078983955)
+bones/18/rotation = Quaternion(-0.17230581, 0.1051415, -0.21705776, 0.95506126)
+bones/19/rotation = Quaternion(-0.2835394, 0.06098615, -0.14697672, 0.9456659)
+bones/21/rotation = Quaternion(-0.80023694, 0.2268969, 0.2353093, 0.50276047)
+bones/22/rotation = Quaternion(-0.22271663, -0.35546526, 0.15581639, 0.8942946)
+bones/23/rotation = Quaternion(-0.2834189, -0.0610087, 0.14685322, 0.9457198)
+bones/25/position = Vector3(0.8, -0.15017581, 0.7837115)
+bones/26/rotation = Quaternion(0.7071042, -0.0017368962, 0.7051844, -0.052111622)
+bones/27/position = Vector3(-0.7999999, -0.15017581, -0.7837115)
+bones/27/rotation = Quaternion(0.7071042, 0.0017369001, -0.7051844, -0.052111678)
+bones/28/position = Vector3(-0.8, -0.15017581, 0.7837114)
+bones/28/rotation = Quaternion(-0.70518345, 0.052111622, 0.70710516, -0.0017368612)
+
+[node name="claw1" type="BoneAttachment3D" parent="Monster1/Skeleton3D" index="1" unique_id=201963561]
+transform = Transform3D(-0.0025624945, -0.055744592, 0.9984416, -0.058648337, -0.99671793, -0.05579885, 0.9982751, -0.058700036, -0.0007155067, 0.80000067, -0.15017748, 0.7837118)
+bone_name = "f3.l.001"
+bone_idx = 12
+
+[node name="Area3D" type="Area3D" parent="Monster1/Skeleton3D/claw1" index="0" unique_id=1484645662]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Monster1/Skeleton3D/claw1/Area3D" index="0" unique_id=1313936646]
+transform = Transform3D(0.9999974, 2.2351742e-08, -3.3760443e-09, 7.8231096e-08, 0.9999963, -7.6866854e-08, 6.2864274e-09, 6.0252205e-08, 1.0000032, 0, 0, 0)
+shape = SubResource("SphereShape3D_xxh63")
+
+[node name="claw2" type="BoneAttachment3D" parent="Monster1/Skeleton3D" index="2" unique_id=520078712]
+transform = Transform3D(-0.002562142, 0.05574473, -0.99844164, 0.058648944, -0.9967179, -0.055798873, -0.9982753, -0.058700558, -0.00071583845, -0.8000007, -0.15017676, 0.7837115)
+bone_name = "f3.r.001"
+bone_idx = 20
+
+[node name="Area3D" type="Area3D" parent="Monster1/Skeleton3D/claw2" index="0" unique_id=1873134926]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Monster1/Skeleton3D/claw2/Area3D" index="0" unique_id=1196203750]
+transform = Transform3D(1.0000014, 0, 0, 0, 1.0000023, 0, 0, 0, 1.0000017, 0, 0, 0)
+shape = SubResource("SphereShape3D_xxh63")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=402497240]
+tree_root = SubResource("AnimationNodeBlendTree_xxh63")
+anim_player = NodePath("../AnimationPlayer")
+parameters/IdleRun/blend_position = 0.0
+parameters/Shoot/active = false
+parameters/Shoot/internal_active = false
+parameters/Shoot/request = 0
+parameters/DeadAlive/current_state = "Usual"
+parameters/DeadAlive/transition_request = ""
+parameters/DeadAlive/current_index = 0
+parameters/Hitted/active = false
+parameters/Hitted/internal_active = false
+parameters/Hitted/request = 0
+
+[node name="Step" type="AudioStreamPlayer3D" parent="." index="3" unique_id=465681947]
+stream = SubResource("AudioStreamPolyphonic_xxh63")
+bus = &"Step"

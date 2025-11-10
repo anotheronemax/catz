@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://cvac7s08mxyq6"]
+
+[ext_resource type="PackedScene" uid="uid://bsciyvxvdyx7m" path="res://raw/monstres/rosa.glb" id="1_8yuk1"]
+[ext_resource type="Script" uid="uid://c1m0myxrlp8d8" path="res://scripts/entities/enemy_range_model.gd" id="2_whs22"]
+[ext_resource type="Resource" uid="uid://dxv4r24m2isi2" path="res://resources/weapons/bullets/big_bullet.tres" id="3_whs22"]
+[ext_resource type="AudioStream" uid="uid://k4yldic2eakt" path="res://sounds/enemy_gun.wav" id="4_s8jxl"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2xwgq"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s8jxl"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aiskp"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_iaeqw"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_s8jxl")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_aiskp")
+blend_point_1/pos = 0.8
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_avf03"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_agag6"]
+nodes/output/position = Vector2(760, 140)
+nodes/IdleRun/node = SubResource("AnimationNodeBlendSpace1D_iaeqw")
+nodes/IdleRun/position = Vector2(-860, 160)
+nodes/Shoot/node = SubResource("AnimationNodeOneShot_avf03")
+nodes/Shoot/position = Vector2(-480, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_2xwgq")
+nodes/Animation/position = Vector2(-860, 360)
+node_connections = [&"output", 0, &"Shoot", &"Shoot", 0, &"IdleRun", &"Shoot", 1, &"Animation"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_s8jxl"]
+
+[node name="rosa" unique_id=173073042 node_paths=PackedStringArray("anim_tree") instance=ExtResource("1_8yuk1")]
+script = ExtResource("2_whs22")
+bullet = ExtResource("3_whs22")
+anim_tree = NodePath("AnimationTree")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(436631633) index="0" unique_id=733264994]
+bones/0/position = Vector3(-4.4684057e-08, 2.2889876, -0.68664956)
+bones/0/rotation = Quaternion(0.70710707, 1.3767878e-07, 1.3767878e-07, 0.7071066)
+bones/2/rotation = Quaternion(-0.7882057, 2.690048e-08, -3.4139214e-07, 0.61541194)
+bones/3/rotation = Quaternion(0.11076844, -0.0039316406, -0.00052988896, 0.9938383)
+bones/4/rotation = Quaternion(0.016253028, -0.0053855437, -3.6239868e-05, 0.99985343)
+bones/5/rotation = Quaternion(0.7071066, 3.0908662e-08, 3.0626612e-07, 0.70710707)
+bones/6/rotation = Quaternion(-0.0023181678, 3.2985385e-17, -1.1054028e-09, 0.9999974)
+bones/7/rotation = Quaternion(0.0039240876, -5.1234817e-14, 1.8711508e-09, 0.9999924)
+bones/8/rotation = Quaternion(-0.0017377097, 6.615235e-15, -7.378093e-08, 0.99999857)
+bones/9/rotation = Quaternion(-0.2760236, 0.6038234, 0.65120363, -0.3676169)
+bones/10/rotation = Quaternion(0.19249646, -5.572856e-05, -0.13852915, 0.9714705)
+bones/11/rotation = Quaternion(-0.49668247, -2.0764157e-05, 0.35680753, 0.79119843)
+bones/12/rotation = Quaternion(0.2760292, 0.60332, 0.6517335, 0.36750004)
+bones/13/rotation = Quaternion(0.19208032, 0.00018751985, 0.13869137, 0.97152966)
+bones/14/rotation = Quaternion(-0.4979092, 0.00021462464, -0.35742247, 0.79014915)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=705427956]
+transform = Transform3D(1, -4.736039e-15, 3.8941437e-07, 3.8941437e-07, -3.4059838e-08, -1, -4.736039e-15, 1, -3.4059838e-08, -4.468399e-08, 2.2889872, 0.013350487)
+bone_name = "Mouth"
+bone_idx = 1
+
+[node name="Nozzle" type="Marker3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0" unique_id=2136538919]
+unique_name_in_owner = true
+transform = Transform3D(1, -1.0350907e-08, 8.918776e-08, -8.918775e-08, -0.22903058, 0.97341937, 1.0350905e-08, -0.97341937, -0.22903058, -9.3042786e-08, 0.93878376, 0.0698061)
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1020953604]
+tree_root = SubResource("AnimationNodeBlendTree_agag6")
+anim_player = NodePath("../AnimationPlayer")
+parameters/IdleRun/blend_position = 0.0
+parameters/Shoot/active = false
+parameters/Shoot/internal_active = false
+parameters/Shoot/request = 0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="3" unique_id=198133651]
+stream = ExtResource("4_s8jxl")
+bus = &"Weapons"
+
+[node name="Step" type="AudioStreamPlayer3D" parent="." index="4" unique_id=1441299957]
+stream = SubResource("AudioStreamPolyphonic_s8jxl")
+bus = &"Step"

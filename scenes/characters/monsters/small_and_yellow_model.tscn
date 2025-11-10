@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3 uid="uid://bh7ciavqvctdx"]
+
+[ext_resource type="PackedScene" uid="uid://ce36oihu5lm2j" path="res://raw/monstres/small_and_yellow.glb" id="1_hun7j"]
+[ext_resource type="Script" uid="uid://caj16bfqn4qjm" path="res://scripts/entities/enemy_melee_model.gd" id="2_lqmu0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gug0e"]
+radius = 0.632858
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2xwgq"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s8jxl"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aiskp"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_iaeqw"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_s8jxl")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_aiskp")
+blend_point_1/pos = 0.8
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_avf03"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gug0e"]
+graph_offset = Vector2(-558.2637, 21.948181)
+nodes/output/position = Vector2(760, 140)
+nodes/IdleRun/node = SubResource("AnimationNodeBlendSpace1D_iaeqw")
+nodes/IdleRun/position = Vector2(-860, 160)
+nodes/Shoot/node = SubResource("AnimationNodeOneShot_avf03")
+nodes/Shoot/position = Vector2(-480, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_2xwgq")
+nodes/Animation/position = Vector2(-860, 360)
+node_connections = [&"output", 0, &"Shoot", &"Shoot", 0, &"IdleRun", &"Shoot", 1, &"Animation"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_hun7j"]
+
+[node name="small_and_yellow" unique_id=1012474769 node_paths=PackedStringArray("anim_tree", "damage_areas") instance=ExtResource("1_hun7j")]
+script = ExtResource("2_lqmu0")
+anim_tree = NodePath("AnimationTree")
+damage_areas = [NodePath("Armature/Skeleton3D/AttackBone/Area3D")]
+melee_radius = 0.1
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1113345976) index="0" unique_id=619032848]
+bones/0/position = Vector3(-0.15698889, 1.6945646, 8.24088e-08)
+bones/0/rotation = Quaternion(0.99904525, 0.0428672, -0.00030101495, 0.008428779)
+bones/1/rotation = Quaternion(-0.694392, -0.0027757983, 0.0032105881, 0.71958447)
+bones/2/rotation = Quaternion(0.68147576, -0.0010855116, 0.004342271, 0.7318271)
+bones/3/rotation = Quaternion(0.2108761, 0.00022786282, 0.0028900043, 0.97750854)
+bones/4/rotation = Quaternion(0.6982933, 0.0025877825, 0.003477856, 0.7157987)
+bones/5/rotation = Quaternion(-0.66402406, 0.0010665234, 0.0041798903, 0.74769884)
+bones/6/rotation = Quaternion(-0.19803765, -0.00020583495, 0.0027228745, 0.9801907)
+bones/7/rotation = Quaternion(-0.30132684, 0.066376686, -0.6154556, 0.7252659)
+bones/8/rotation = Quaternion(0.24888101, 0.0029257273, 0.6218872, 0.7424999)
+bones/9/rotation = Quaternion(0.077909715, 0.00019228645, 0.1888797, 0.9789047)
+bones/10/rotation = Quaternion(0.45779663, 0.075071566, -0.5221633, 0.715634)
+bones/11/rotation = Quaternion(-0.47488058, 0.004939027, 0.46724826, 0.74575007)
+bones/12/rotation = Quaternion(-0.13288043, 0.00022175293, 0.13596767, 0.98176146)
+bones/13/rotation = Quaternion(-0.29988882, -0.06595392, 0.64666206, 0.6982442)
+bones/14/rotation = Quaternion(0.2493822, -0.004642058, -0.63930666, 0.72737473)
+bones/15/rotation = Quaternion(0.082707666, -0.00012119485, -0.20189157, 0.9759095)
+bones/16/rotation = Quaternion(0.48764014, -0.07900039, 0.5420988, 0.6797757)
+bones/17/rotation = Quaternion(-0.5094684, -0.0032129954, -0.46246848, 0.7256408)
+bones/18/rotation = Quaternion(-0.1483351, -0.0003280284, -0.13723761, 0.97936845)
+
+[node name="AttackBone" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=1582001555]
+transform = Transform3D(0.99795216, 0.06077251, -0.019952152, 0.063865624, -0.9294148, 0.36346865, 0.0035450738, -0.36399853, -0.93139285, -0.042288195, 0.29816702, 0.53440815)
+bone_name = "Bone.014"
+bone_idx = 3
+
+[node name="Area3D" type="Area3D" parent="Armature/Skeleton3D/AttackBone" index="0" unique_id=1937820148]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/AttackBone/Area3D" index="0" unique_id=291721475]
+transform = Transform3D(0.9923483, -0.118289694, 0.035391975, 0.112971656, 0.9855339, 0.12633628, -0.049824275, -0.12137136, 0.99135584, -0.024879731, 0.66746134, 0.20159328)
+shape = SubResource("SphereShape3D_gug0e")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1572328028]
+tree_root = SubResource("AnimationNodeBlendTree_gug0e")
+anim_player = NodePath("../AnimationPlayer")
+parameters/IdleRun/blend_position = 0.0
+parameters/Shoot/active = false
+parameters/Shoot/internal_active = false
+parameters/Shoot/request = 0
+
+[node name="Step" type="AudioStreamPlayer3D" parent="." index="3" unique_id=955912143]
+stream = SubResource("AudioStreamPolyphonic_hun7j")
+bus = &"Step"

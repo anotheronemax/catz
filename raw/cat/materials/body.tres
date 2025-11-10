@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://clnndrqgr4wwe"]
+
+[ext_resource type="Texture2D" uid="uid://dfl27ofac82gf" path="res://raw/cat/catzoro1_cat_body.png" id="1_aufu2"]
+
+[resource]
+resource_name = "body"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_aufu2")

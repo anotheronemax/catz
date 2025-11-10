@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://chnw3djas0abs"]
+
+[ext_resource type="Shader" uid="uid://dprnho27mv3s5" path="res://mats/basic_shader_mat_tex.gdshader" id="1_20jua"]
+[ext_resource type="Texture2D" uid="uid://b5yy200eep2p4" path="res://raw/environment/jam/pit1_grad_coliseum.png" id="2_wuepb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_20jua")
+shader_parameter/tex = ExtResource("2_wuepb")

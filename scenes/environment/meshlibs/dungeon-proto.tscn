@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://dl5whc5ndljgx"]
+
+[ext_resource type="PackedScene" uid="uid://disijvflb3let" path="res://raw/environment/dungeon/dungeon.glb" id="1_oowfd"]
+
+[node name="dungeon" unique_id=59087438 instance=ExtResource("1_oowfd")]
+
+[node name="Floor" parent="." index="0" unique_id=2143845336]
+cast_shadow = 0
+
+[node name="DungeonWallSide" parent="." index="1" unique_id=2046059305]
+cast_shadow = 0
+
+[node name="DungeonWallCornerInner" parent="." index="2" unique_id=1503672596]
+cast_shadow = 0
+
+[node name="DungeonWallCornerOuter" parent="." index="3" unique_id=2063596448]
+cast_shadow = 0
+
+[node name="GrassCornerOuter1" parent="." index="4" unique_id=1418907536]
+cast_shadow = 0
+
+[node name="GrassSide" parent="." index="5" unique_id=208302801]
+cast_shadow = 0
+
+[node name="GrassCornerOuter" parent="." index="6" unique_id=1883057081]
+cast_shadow = 0
+
+[node name="GrassCornerInner" parent="." index="7" unique_id=1246179076]
+cast_shadow = 0
+
+[node name="Grass" parent="." index="8" unique_id=423731655]
+cast_shadow = 0

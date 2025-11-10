@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdu2fwicwepok"]
+
+[ext_resource type="Script" uid="uid://vri38ad3rcs4" path="res://scripts/entities/player_controller.gd" id="1_k4343"]
+
+[node name="PlayerController" type="Node" unique_id=2037175687]
+script = ExtResource("1_k4343")

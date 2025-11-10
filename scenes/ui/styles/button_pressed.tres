@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://bbusq20v117jp"]
+
+[resource]
+content_margin_left = 40.0
+content_margin_right = 30.0
+bg_color = Color(0, 0, 0, 0.67058825)
+skew = Vector2(0.59, 0)
+border_width_left = 10
+border_width_top = 2
+border_color = Color(0.5492327, 1, 0.086956225, 1)

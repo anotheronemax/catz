@@ -1,0 +1,170 @@
+[gd_scene load_steps=25 format=3 uid="uid://bwqr7ovymkmmt"]
+
+[ext_resource type="PackedScene" uid="uid://b3qyy85ip4bes" path="res://raw/cat/catzoro1.glb" id="1_lr8jr"]
+[ext_resource type="PackedScene" uid="uid://taoj6hak50o1" path="res://scenes/weapons/zipper.tscn" id="2_0whyu"]
+[ext_resource type="PackedScene" uid="uid://r2xgjqolkj2p" path="res://scenes/weapons/lightgun.tscn" id="3_jbmlf"]
+[ext_resource type="PackedScene" uid="uid://ba6d6bxqn0786" path="res://raw/cat/casco.glb" id="4_1upip"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xush5"]
+animation = &"HandsShootingPos"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jbmlf"]
+animation = &"RunArmed"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1upip"]
+animation = &"RunSide"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4gv7m"]
+animation = &"RunSide"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x0hu3"]
+animation = &"RunBack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_va7ld"]
+animation = &"ShootIdle"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_va7ld"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_jbmlf")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_1upip")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_4gv7m")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_x0hu3")
+blend_point_3/pos = Vector2(0, -1)
+blend_point_4/node = SubResource("AnimationNodeAnimation_va7ld")
+blend_point_4/pos = Vector2(0, 0)
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0whyu"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_17o5k"]
+animation = &"ShootFasta"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dltjw"]
+animation = &"ShootSupaFasta"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xush5"]
+advance_mode = 2
+advance_expression = "get_parent().attack_anim() == \"fast\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dltjw"]
+advance_mode = 2
+advance_expression = "get_parent().attack_anim() == \"slow\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1yb02"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lg4gk"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eq8ca"]
+advance_mode = 2
+advance_expression = "get_parent().attack_anim() == \"super_fast\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_42tcn"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_eq8ca"]
+states/Shoot/node = SubResource("AnimationNodeAnimation_0whyu")
+states/Shoot/position = Vector2(420, 173)
+states/ShootFasta/node = SubResource("AnimationNodeAnimation_17o5k")
+states/ShootFasta/position = Vector2(420, 14)
+states/ShootSupaFasta/node = SubResource("AnimationNodeAnimation_dltjw")
+states/ShootSupaFasta/position = Vector2(385, 264.2716)
+states/Start/position = Vector2(166, 94)
+transitions = ["Start", "ShootFasta", SubResource("AnimationNodeStateMachineTransition_xush5"), "Start", "Shoot", SubResource("AnimationNodeStateMachineTransition_dltjw"), "ShootFasta", "End", SubResource("AnimationNodeStateMachineTransition_1yb02"), "Shoot", "End", SubResource("AnimationNodeStateMachineTransition_lg4gk"), "Start", "ShootSupaFasta", SubResource("AnimationNodeStateMachineTransition_eq8ca"), "ShootSupaFasta", "End", SubResource("AnimationNodeStateMachineTransition_42tcn")]
+graph_offset = Vector2(-7, 0.27160645)
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dltjw"]
+filter_enabled = true
+filters = ["Skeleton3D:Arm.l", "Skeleton3D:Arm.r", "Skeleton3D:Forearm.l", "Skeleton3D:Forearm.r", "Skeleton3D:Hand.end.r", "Skeleton3D:Hand.l", "Skeleton3D:Hand.r", "Skeleton3D:Head", "Skeleton3D:Neck", "Skeleton3D:Root", "Skeleton3D:Spine", "Skeleton3D:eye.l", "Skeleton3D:eye.r"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_0whyu"]
+filter_enabled = true
+filters = [".", "Skeleton3D:Arm.l", "Skeleton3D:Arm.r", "Skeleton3D:Forearm.l", "Skeleton3D:Forearm.r", "Skeleton3D:Hand.end.r", "Skeleton3D:Hand.l", "Skeleton3D:Hand.r", "Skeleton3D:Head", "Skeleton3D:Neck", "Skeleton3D:Root", "Skeleton3D:Spine", "Skeleton3D:eye.l", "Skeleton3D:eye.r"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1upip"]
+nodes/Shot/node = SubResource("AnimationNodeOneShot_0whyu")
+nodes/Shot/position = Vector2(-680, 120)
+nodes/Run/node = SubResource("AnimationNodeBlendSpace2D_va7ld")
+nodes/Run/position = Vector2(-1360, -60)
+nodes/Shooting/node = SubResource("AnimationNodeStateMachine_eq8ca")
+nodes/Shooting/position = Vector2(-1120, 320)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_xush5")
+nodes/Animation/position = Vector2(-1400, 180)
+nodes/ShootingMode/node = SubResource("AnimationNodeBlend2_dltjw")
+nodes/ShootingMode/position = Vector2(-1000, -20)
+node_connections = [&"output", 0, &"Shot", &"Shot", 0, &"ShootingMode", &"Shot", 1, &"Shooting", &"ShootingMode", 0, &"Run", &"ShootingMode", 1, &"Animation"]
+
+[node name="catzoro1" unique_id=990559773 node_paths=PackedStringArray("anim", "anim_tree", "weapon") instance=ExtResource("1_lr8jr")]
+anim = NodePath("AnimationPlayer")
+anim_tree = NodePath("AnimationTree")
+weapon = NodePath("Skeleton3D/Hand/Handle/Zipper")
+
+[node name="Skeleton3D" parent="." index="0" unique_id=131510400]
+bones/0/position = Vector3(-0.16844419, 0.5476686, 0.43742505)
+bones/0/rotation = Quaternion(0.3453816, 0.3412059, 0.61701834, 0.61933714)
+bones/2/position = Vector3(-2.3317376e-17, 0.3900273, 0.08272615)
+bones/2/rotation = Quaternion(0.2107428, 0, -4.6794302e-17, 0.97754157)
+bones/3/rotation = Quaternion(0, 0, 2.0679515e-25, 1)
+bones/4/rotation = Quaternion(-0.12246526, 0.009648467, 0.0005880805, 0.99242574)
+bones/5/rotation = Quaternion(-0.011791372, 0.0076562823, 0.0011360432, 0.9999005)
+bones/6/rotation = Quaternion(0.4327605, 0.54146016, 0.4468212, 0.56558824)
+bones/7/rotation = Quaternion(0.42752668, 0.539712, 0.4482254, 0.5701104)
+bones/8/rotation = Quaternion(0.7708507, 0.42028546, 0.4202855, -0.22914937)
+bones/9/rotation = Quaternion(-0.05603526, 0.9021829, -0.31121936, 0.29337445)
+bones/10/rotation = Quaternion(0.634924, -0.016648507, 0.19092833, 0.74842554)
+bones/11/rotation = Quaternion(0.7708507, -0.42028546, -0.4202855, -0.22914937)
+bones/12/rotation = Quaternion(-0.14549306, 0.9424434, -0.014500743, -0.30070236)
+bones/13/rotation = Quaternion(0.77880627, 0.00034823504, -0.14819321, 0.6095077)
+bones/14/rotation = Quaternion(0.91899914, 0.2728364, 0.27283648, -0.08100097)
+bones/15/rotation = Quaternion(-0.40868628, 0.32488957, -0.24016753, 0.8183776)
+bones/16/rotation = Quaternion(-0.0826742, 0.013423368, 0.6837186, 0.72492325)
+bones/17/rotation = Quaternion(0.91899914, -0.2728364, -0.27283648, -0.08100097)
+bones/18/rotation = Quaternion(-0.4161543, -0.29891884, 0.29084796, 0.8080042)
+bones/19/rotation = Quaternion(-0.1172561, -0.010987448, -0.8515851, 0.5108163)
+bones/20/rotation = Quaternion(-0.9014883, -0.017492726, 0.031157184, 0.43132594)
+bones/21/rotation = Quaternion(0.38453776, -0.037633445, 0.012308016, 0.9222597)
+bones/22/rotation = Quaternion(0.2448204, -0.010796126, 0.019070748, 0.9693207)
+
+[node name="Hand" type="BoneAttachment3D" parent="Skeleton3D" index="3" unique_id=732041384]
+transform = Transform3D(0.0057339068, -0.5285922, 0.8488564, 0.999977, 0, -0.006754696, 0.003570586, 0.8488758, 0.5285802, -0.16844419, 0.5476686, 0.43742505)
+bone_name = "Hand.end.r"
+bone_idx = 0
+
+[node name="Handle" type="Node3D" parent="Skeleton3D/Hand" index="0" unique_id=131011141]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Zipper" parent="Skeleton3D/Hand/Handle" index="0" unique_id=130864490 instance=ExtResource("2_0whyu")]
+transform = Transform3D(1.0000001, -7.275958e-12, 9.313226e-10, 0, 1.0000001, 9.313226e-10, -4.656613e-10, 0, 1.0000001, 0, 0, 0)
+
+[node name="lightgun" parent="Skeleton3D/Hand/Handle" index="1" unique_id=498144880 instance=ExtResource("3_jbmlf")]
+visible = false
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton3D" index="4" unique_id=1059454731]
+transform = Transform3D(0.9993944, -0.0064292788, 0.034197304, 0.0116486335, 0.98789346, -0.15469448, -0.032788727, 0.15499915, 0.9873703, -0.00033474798, 0.8782254, 0.27818868)
+bone_name = "Head"
+bone_idx = 5
+
+[node name="casco" parent="Skeleton3D/BoneAttachment3D" index="0" unique_id=731411261 instance=ExtResource("4_1upip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.045, 0)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1585901802]
+playback_default_blend_time = 1.0
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=357400435]
+tree_root = SubResource("AnimationNodeBlendTree_1upip")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Shot/active = false
+parameters/Shot/internal_active = false
+parameters/Shot/request = 0
+parameters/Run/blend_position = Vector2(-0.0067632794, 1.1060605)
+parameters/ShootingMode/blend_amount = 0.0

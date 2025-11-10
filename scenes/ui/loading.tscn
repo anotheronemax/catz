@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwumucfxrbdjb"]
+
+[sub_resource type="Gradient" id="Gradient_wedc3"]
+offsets = PackedFloat32Array(0, 0.365, 1)
+colors = PackedColorArray(0, 0.49233592, 0.55040085, 1, 0.8718961, 0.45943892, 0.0779322, 1, 0.13317218, 0.66512734, 0.16359022, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_228np"]
+gradient = SubResource("Gradient_wedc3")
+width = 512
+height = 512
+fill_to = Vector2(0.51282054, 1)
+
+[node name="Loading" type="Control" unique_id=1342992514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=211225743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_228np")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Background" unique_id=1519592426]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 33.000015
+offset_right = 1129.0
+offset_bottom = 134.00002
+rotation = 0.21457216
+theme_override_font_sizes/font_size = 96
+text = "WHO LET THE CAT OUT"
+
+[node name="Label" type="Label" parent="Background/Label" unique_id=908310062]
+layout_mode = 0
+offset_left = 56.774963
+offset_top = 359.14703
+offset_right = 1098.7749
+offset_bottom = 460.14703
+rotation = -0.08904949
+theme_override_font_sizes/font_size = 80
+text = "MEW MEW MEW MEW MEW"

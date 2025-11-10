@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://b4x3snpe821f3"]
+
+[ext_resource type="PackedScene" uid="uid://cuo44yf626aq6" path="res://scenes/characters/player/cat.tscn" id="1_errlg"]
+[ext_resource type="Script" uid="uid://dwxrlalukb3u0" path="res://scripts/map.gd" id="1_iyx0m"]
+[ext_resource type="MeshLibrary" uid="uid://bx4j0mtk40x6d" path="res://scenes/environment/meshlibs/dungeon.tres" id="2_bl13t"]
+[ext_resource type="PackedScene" uid="uid://c8o07el2ft2pj" path="res://scenes/characters/monsters/green_and_big.tscn" id="4_74lek"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_iyx0m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74lek"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bl13t"]
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_bl13t")
+
+[sub_resource type="Environment" id="Environment_74lek"]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+ambient_light_source = 3
+tonemap_mode = 3
+ssao_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_blend_mode = 2
+glow_hdr_scale = 1.43
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iyx0m"]
+
+[node name="Test" type="Node3D" unique_id=227106541]
+script = ExtResource("1_iyx0m")
+
+[node name="Player" parent="." unique_id=1444494840 instance=ExtResource("1_errlg")]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=779503998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0231452, 6.1807423)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=833888399]
+mesh = SubResource("BoxMesh_iyx0m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1767848406]
+shape = SubResource("BoxShape3D_74lek")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="." unique_id=1209129185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0231452, -6.042102)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2" unique_id=705958291]
+mesh = SubResource("BoxMesh_iyx0m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2" unique_id=1247405196]
+shape = SubResource("BoxShape3D_74lek")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2036347944]
+environment = SubResource("Environment_74lek")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1868529100]
+transform = Transform3D(0.5209362, 0.82018954, -0.23646273, 0.0014406741, 0.27617437, 0.9611064, 0.8535944, -0.5010158, 0.14268756, 0, 11.852077, 0)
+shadow_enabled = true
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1496383106]
+mesh_library = ExtResource("2_bl13t")
+cell_size = Vector3(4, 4, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65535, 0, 8, 65535, 65535, 8, 0, 65535, 8, 0, 0, 8, 0, 1, 8, 65535, 1, 8, 65534, 0, 8, 65534, 65535, 8, 65533, 65535, 1441797, 65534, 65534, 8, 65535, 65534, 8, 65535, 65533, 655365, 0, 65533, 655365, 0, 65534, 8, 1, 65535, 8, 1, 0, 8, 1, 1, 8, 1, 65534, 8, 65534, 1, 8, 65533, 0, 1441797, 65534, 65533, 655365, 1, 65533, 655365, 0, 2, 8, 65535, 2, 8, 65534, 2, 8, 65533, 2, 1441797, 65533, 1, 1441797, 1, 2, 8, 65533, 65534, 1441797, 2, 65534, 1048581, 2, 65535, 1048581, 2, 0, 1048581, 2, 1, 1048581, 1, 3, 5, 0, 3, 5, 65535, 3, 5, 65534, 3, 5, 65533, 3, 6, 2, 3, 1048582, 2, 2, 1048581, 2, 65533, 655366, 65533, 65533, 1441798, 65532, 65533, 1441793, 65532, 65534, 1441793, 65532, 65535, 1441793, 65532, 0, 1441793, 65532, 1, 1441793, 65532, 2, 1441793, 65532, 3, 1441793, 65533, 65532, 655361, 65534, 65532, 655361, 65535, 65532, 655361, 0, 65532, 655361, 1, 65532, 655361, 2, 65532, 655361, 3, 65533, 1048577, 3, 3, 1048577, 3, 2, 1048577, 3, 1, 1048577, 3, 0, 1048577, 3, 65535, 1048577, 3, 65534, 1048577, 65533, 4, 1, 65534, 4, 1, 65535, 4, 1, 0, 4, 1, 1, 4, 1, 2, 4, 1, 3, 4, 2, 65532, 65532, 655362, 3, 65532, 1048578, 65532, 4, 1441794)
+}
+
+[node name="FloorClick" type="StaticBody3D" parent="." unique_id=74482166]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorClick" unique_id=1459637076]
+shape = SubResource("WorldBoundaryShape3D_iyx0m")
+
+[node name="Monster" parent="." unique_id=919486539 instance=ExtResource("4_74lek")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.189299, 0.15039003, 13.654712)

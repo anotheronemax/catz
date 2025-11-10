@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://cuo44yf626aq6"]
+
+[ext_resource type="Script" uid="uid://de27lirj6i0kx" path="res://scripts/entities/character.gd" id="1_bckt2"]
+[ext_resource type="PackedScene" uid="uid://cdu2fwicwepok" path="res://scenes/controllers/player_controller.tscn" id="2_6qvd6"]
+[ext_resource type="Script" uid="uid://0hx2u3qx7i18" path="res://scripts/shaker_camera.gd" id="2_66sde"]
+[ext_resource type="PackedScene" uid="uid://bwqr7ovymkmmt" path="res://scenes/characters/player/cat_model.tscn" id="3_6qvd6"]
+[ext_resource type="Texture2D" uid="uid://bw4hb7anbsjdi" path="res://raw/textures/selection.png" id="5_ha48g"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bl13t"]
+friction = 0.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ij1v8"]
+height = 1.5913086
+
+[node name="Player" type="RigidBody3D" unique_id=1444494840 node_paths=PackedStringArray("eye_ray", "floor_ray", "controller", "model")]
+collision_layer = 9
+collision_mask = 17
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_bl13t")
+script = ExtResource("1_bckt2")
+eye_ray = NodePath("catzoro1/DirectionRay")
+floor_ray = NodePath("FloorRay")
+controller = NodePath("PlayerController")
+model = NodePath("catzoro1")
+melee_radius = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=554227168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7956543, 0)
+shape = SubResource("CapsuleShape3D_ij1v8")
+
+[node name="CamArm" type="SpringArm3D" parent="." unique_id=1310922417]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.8660253, 0, -0.8660253, 0.49999997, 0, 1, 0)
+top_level = true
+collision_mask = 0
+spring_length = 20.0
+
+[node name="PCam" type="Camera3D" parent="CamArm" unique_id=627808636]
+unique_name_in_owner = true
+fov = 45.0
+script = ExtResource("2_66sde")
+
+[node name="PlayerController" parent="." unique_id=2037175687 instance=ExtResource("2_6qvd6")]
+
+[node name="FloorRay" type="RayCast3D" parent="." unique_id=679741624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07740855, 0)
+
+[node name="catzoro1" parent="." unique_id=1209081193 instance=ExtResource("3_6qvd6")]
+
+[node name="DirectionRay" type="RayCast3D" parent="catzoro1" unique_id=244260233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, 0, 20)
+collision_mask = 2
+
+[node name="Arrow" type="Node3D" parent="." unique_id=1467161346]
+unique_name_in_owner = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Arrow" unique_id=52517743]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.2714647, 0.911533)
+pixel_size = 0.003
+axis = 1
+texture = ExtResource("5_ha48g")

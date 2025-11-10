@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BulletData" load_steps=5 format=3 uid="uid://dxv4r24m2isi2"]
+
+[ext_resource type="Script" uid="uid://ds5gauiirkkeb" path="res://scripts/resources/bullet.gd" id="1_dxbn8"]
+[ext_resource type="Material" uid="uid://8858rcyh4qc6" path="res://mats/Lightz.tres" id="1_yni3k"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_iv7gl"]
+material = ExtResource("1_yni3k")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yni3k"]
+radius = 0.2
+
+[resource]
+script = ExtResource("1_dxbn8")
+velocity = 30.0
+mesh = SubResource("SphereMesh_iv7gl")
+shape = SubResource("SphereShape3D_yni3k")
+bullet_weight = 50.0
+damage = 3
+metadata/_custom_type_script = "uid://ds5gauiirkkeb"

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b04rotc8dyw47"]
+
+[ext_resource type="PackedScene" uid="uid://bsxax68dxcby2" path="res://raw/environment/jam/coliseum.glb" id="1_llxbu"]
+
+[node name="coliseum" unique_id=1758000945 instance=ExtResource("1_llxbu")]
+
+[node name="wals" parent="." index="5" unique_id=668876146]
+collision_layer = 16
+collision_mask = 0

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3 uid="uid://bftul1axajurf"]
+
+[ext_resource type="Resource" uid="uid://c5lxsjs4yhcj1" path="res://resources/weapons/bullets/small_bullet.tres" id="1_lv6hg"]
+[ext_resource type="Script" uid="uid://deqyudhjdm4vy" path="res://scripts/resources/weapon.gd" id="2_nmv5n"]
+
+[resource]
+script = ExtResource("2_nmv5n")
+bullet = ExtResource("1_lv6hg")
+weapon_anim = "super_fast"
+metadata/_custom_type_script = "uid://deqyudhjdm4vy"

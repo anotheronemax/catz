@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjnn8vxa6gaok"]
+
+[ext_resource type="Script" uid="uid://ch6wv1vaoa01" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="AudioStream" uid="uid://bmemq5icc4brr" path="res://sounds/BGmusicGameJam1125v1.mp3" id="2_yqjtg"]
+
+[node name="Game" type="Node" unique_id=35833595]
+script = ExtResource("1_uwrxv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1399127557]
+stream = ExtResource("2_yqjtg")
+bus = &"Music"

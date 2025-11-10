@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://61lvqp3sjb4n"]
+
+[ext_resource type="PackedScene" uid="uid://bwqr7ovymkmmt" path="res://scenes/characters/player/cat_model.tscn" id="1_6iltl"]
+
+[node name="Preview" type="Node3D" unique_id=1341073475]
+
+[node name="catzoro1" parent="." unique_id=990559773 instance=ExtResource("1_6iltl")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=836326846]
+transform = Transform3D(0.7911702, -0.06198615, 0.6084468, 0, 0.99485075, 0.10135143, -0.6115961, -0.08018624, 0.78709614, 0.7855649, 0.85423356, 1.3781857)

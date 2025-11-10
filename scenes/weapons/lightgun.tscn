@@ -1,0 +1,117 @@
+[gd_scene load_steps=9 format=3 uid="uid://r2xgjqolkj2p"]
+
+[ext_resource type="PackedScene" uid="uid://dqmbnu8n6qj0p" path="res://raw/weapons/lightgun/lightgun.glb" id="1_ee8my"]
+[ext_resource type="Script" uid="uid://b8kalmgw6bcge" path="res://scripts/entities/weapon_script.gd" id="2_wfdre"]
+[ext_resource type="Texture2D" uid="uid://bvqnjsltuhpcf" path="res://raw/textures/booom.png" id="3_ni4fe"]
+[ext_resource type="Resource" uid="uid://bftul1axajurf" path="res://resources/weapons/fastgun.tres" id="3_wfdre"]
+[ext_resource type="AudioStream" uid="uid://8yxa2ndoi5xu" path="res://sounds/short_gun_v1.wav" id="5_ni4fe"]
+
+[sub_resource type="Animation" id="Animation_sfaqa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boom:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Boom:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Boom:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c6xpk"]
+resource_name = "Shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boom:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Boom:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.1, 0.1, 0.1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Boom:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.49, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aly8d"]
+_data = {
+&"RESET": SubResource("Animation_sfaqa"),
+&"Shoot": SubResource("Animation_c6xpk")
+}
+
+[node name="lightgun" unique_id=498144880 node_paths=PackedStringArray("nozzle", "boom") instance=ExtResource("1_ee8my")]
+script = ExtResource("2_wfdre")
+nozzle = NodePath("LightGun/Marker3D")
+boom = NodePath("Boom")
+data = ExtResource("3_wfdre")
+
+[node name="Marker3D" type="Marker3D" parent="LightGun" parent_id_path=PackedInt32Array(287673681) index="0" unique_id=364465090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.081828475, 0.7117472)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1281400426]
+libraries = {
+&"": SubResource("AnimationLibrary_aly8d")
+}
+speed_scale = 2.0
+
+[node name="Boom" type="Sprite3D" parent="." index="2" unique_id=330323995]
+visible = false
+billboard = 1
+no_depth_test = true
+render_priority = 99
+texture = ExtResource("3_ni4fe")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="3" unique_id=526096792]
+stream = ExtResource("5_ni4fe")
+bus = &"Weapons"

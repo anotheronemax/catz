@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://mn5yl43gbub7"]
+
+[ext_resource type="Shader" uid="uid://dprnho27mv3s5" path="res://mats/basic_shader_mat_tex.gdshader" id="1_af3rx"]
+[ext_resource type="Texture2D" uid="uid://jk0sg7yuqd0n" path="res://raw/environment/jam/coliseum_tiles.png" id="2_af3rx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_af3rx")
+shader_parameter/tex = ExtResource("2_af3rx")

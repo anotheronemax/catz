@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://df003gwdwh6ly"]
+
+[ext_resource type="Script" uid="uid://nd3s6copdpuv" path="res://scripts/entities/monster.gd" id="1_y4nl3"]
+[ext_resource type="PackedScene" uid="uid://cvac7s08mxyq6" path="res://scenes/characters/monsters/rosa_model.tscn" id="2_y4nl3"]
+[ext_resource type="PackedScene" uid="uid://bck1hprpyxo7g" path="res://scenes/controllers/ai_controller.tscn" id="3_4b1nb"]
+[ext_resource type="Resource" uid="uid://c3xa4a7omuvhs" path="res://resources/weapons/bullets/big_mon_bullet.tres" id="3_vnypy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6g4a1"]
+friction = 0.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8uj5e"]
+radius = 0.796875
+height = 3.2609253
+
+[node name="Monster" type="RigidBody3D" unique_id=919486539 node_paths=PackedStringArray("floor_ray", "controller", "model")]
+collision_layer = 3
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 15.0
+physics_material_override = SubResource("PhysicsMaterial_6g4a1")
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("1_y4nl3")
+attack = 3.0
+score = 5
+stop_at_front = 0.6
+stop_at_side = 0.75
+is_range = true
+floor_ray = NodePath("FloorRay")
+controller = NodePath("PlayerController")
+speed = 15.0
+model = NodePath("rosa")
+metadata/_custom_type_script = "uid://dt05057wheyai"
+
+[node name="rosa" parent="." unique_id=829101135 instance=ExtResource("2_y4nl3")]
+bullet = ExtResource("3_vnypy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1901803554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6304626, 0)
+shape = SubResource("CapsuleShape3D_8uj5e")
+
+[node name="FloorRay" type="RayCast3D" parent="." unique_id=1141613700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07740855, 0)
+
+[node name="PlayerController" parent="." unique_id=2037175687 instance=ExtResource("3_4b1nb")]
+
+[node name="Rotator" type="Node3D" parent="." unique_id=446369122]
+
+[node name="LeftFrontRay" type="RayCast3D" parent="Rotator" unique_id=605909137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43182707, 0.07740855, 1.5572927)
+enabled = false
+
+[node name="RightFrontRay" type="RayCast3D" parent="Rotator" unique_id=1426114082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5946319, 0.07740855, 1.5444248)
+enabled = false
+
+[node name="LeftFrontRay2" type="RayCast3D" parent="Rotator" unique_id=1873447730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1566333, 0.077, 0.779475)
+enabled = false
+
+[node name="RightFrontRay2" type="RayCast3D" parent="Rotator" unique_id=79246781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0997722, 0.077, 0.6570921)
+enabled = false

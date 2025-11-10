@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://c3q5sxacv3re1"]
+
+[ext_resource type="Shader" uid="uid://dprnho27mv3s5" path="res://mats/basic_shader_mat_tex.gdshader" id="1_07r3u"]
+[ext_resource type="Texture2D" uid="uid://6l85vub5sg8x" path="res://raw/cat/casco_grad.png" id="2_52qyu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_07r3u")
+shader_parameter/tex = ExtResource("2_52qyu")

@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://drt83dk763tpo"]
+
+[ext_resource type="PackedScene" uid="uid://bbixh6ufgrndp" path="res://raw/environment/jam/pit1.glb" id="1_3ijrk"]
+[ext_resource type="Script" uid="uid://dlcrjwucooiaf" path="res://scripts/map_pit.gd" id="2_kc1es"]
+[ext_resource type="PackedScene" uid="uid://dpdhhw4bfuysu" path="res://scenes/fire/FireOrange.tscn" id="2_u3ac6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x4dgj"]
+size = Vector3(53.433807, 7.7373047, 46.00824)
+
+[node name="pit1" unique_id=895042225 groups=["danger_places"] instance=ExtResource("1_3ijrk")]
+script = ExtResource("2_kc1es")
+
+[node name="Fire_Drop" parent="." index="1" unique_id=1711303376 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0.58775735, -3.5592587, -0.9128933)
+
+[node name="Fire_Drop4" parent="." index="2" unique_id=1425106968 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 2.203026, -3.5592587, -0.19773567)
+
+[node name="Fire_Drop5" parent="." index="3" unique_id=706482552 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, -1.1261551, -3.5592587, -2.0966022)
+
+[node name="Fire_Drop6" parent="." index="4" unique_id=101376439 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 1.4138863, -3.5592587, -2.3062172)
+
+[node name="Fire_Drop7" parent="." index="5" unique_id=437353665 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, -1.2617891, -3.5592587, 1.9107456)
+
+[node name="Fire_Drop8" parent="." index="6" unique_id=1830144591 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0.57542586, -3.5592587, 2.8725095)
+
+[node name="Fire_Drop2" parent="." index="7" unique_id=780923266 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0.95291543, -3.5592587, 1.323695)
+
+[node name="Fire_Drop3" parent="." index="8" unique_id=2032371197 instance=ExtResource("2_u3ac6")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, -1.2152078, -3.5592587, -0.090690255)
+
+[node name="Area3D" type="Area3D" parent="." index="9" unique_id=1728388078]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1887786351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31731033, -5.8475027, -0.25430298)
+shape = SubResource("BoxShape3D_x4dgj")
+
+[connection signal="body_entered" from="Area3D" to="." method="check_death"]
